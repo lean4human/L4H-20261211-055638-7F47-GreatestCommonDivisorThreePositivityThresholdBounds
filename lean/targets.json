@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055638-7F47-GreatestCommonDivisorThreePositivityThresholdBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every choice of the parameters above, the set\n\n$$\n\\bigl\\{\\lambda\\in\\mathbb R:\\lambda\\ge 0,\\ \\tau_{n,k}-\\lambda H_v\\text{ is positive}\\bigr\\}\n$$\n\nhas a greatest element $\\lambda_v^{\\max}$, which satisfies\n\n$$\nn-k\\ \\le\\ \\lambda_v^{\\max}\\ \\le\\ n-k+\\frac{n-3}{\\,n-\\frac{2}{3}k\\,}.\n$$",
+          "title": "Bounds on the positivity threshold when the greatest common divisor is three",
+          "value": "The bounds constrain how much of the rank one Hadamard map can be subtracted while preserving positivity in every normalized Fourier direction."
+        },
+        "zh": {
+          "statement": "对满足上述条件的每一组参数，集合\n\n$$\n\\bigl\\{\\lambda\\in\\mathbb R:\\lambda\\ge 0,\\ \\tau_{n,k}-\\lambda H_v\\text{ 为正映射}\\bigr\\}\n$$\n\n都有最大元 $\\lambda_v^{\\max}$，且满足\n\n$$\nn-k\\ \\le\\ \\lambda_v^{\\max}\\ \\le\\ n-k+\\frac{n-3}{\\,n-\\frac{2}{3}k\\,}.\n$$",
+          "title": "最大公因数为三时的正性阈值界",
+          "value": "该区间限制了在每个归一化傅里叶方向上保持正性时可减去的秩一 Hadamard 映射的最大系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anindita Bera",
+          "Gniewomir Sarbicki",
+          "Dariusz Chruściński"
+        ],
+        "locator": "Page three, the interval assertion in Conjecture Two immediately before Equation Twelve. Page seven, Section Three, the interval assertion in Conjecture Three immediately before Equation Thirty-Five. 第三页猜想二中紧接在式十二之前的区间断言。第七页第三节猜想三中紧接在式三十五之前的区间断言。",
+        "path": "README.md",
+        "prior_credit": "Bera, Sarbicki and Chruściński originally proposed the interval bounds in Conjecture Two and repeated them in Conjecture Three. 区间断言由 Bera、Sarbicki 和 Chruściński 在猜想二中提出，并在猜想三中重述。",
+        "revision": "56101ad1d6289fe32915a4b8f7800ef99f643615",
+        "sha256": "c00a04e2d01b6f6f106faa30c568919d3aabdfb41ff6d808bd8929a117905e5d"
+      },
+      "state": "preparing",
+      "target_digest": "0e4bfb788544ad52f068d002ba3bc1579e442d9847d3c6a36fe56db7a7e61869"
+    }
+  }
 }
