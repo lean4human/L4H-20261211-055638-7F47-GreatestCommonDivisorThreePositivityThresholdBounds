@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict range excludes a zero dimension and excludes a shift count equal to the dimension. The lower bound excludes a zero shift count.",
+      "clause": "parameter-domain",
+      "conclusion": "The conclusion applies to every dimension and shift count in this domain, with the chosen dimension giving the matrix order.",
+      "definitions": "The greatest common divisor is the natural-number greatest common divisor. Rows and columns use the same finite zero-based index type.",
+      "dependencies": "Natural-number order and greatest common divisor implement the arithmetic hypotheses, and the finite index type gives the square matrix domain.",
+      "hypotheses": "Three implications preserve the positive shift count, the strict inequality comparing it with the dimension, and greatest common divisor three.",
+      "nonvacuity": "Dimension six and shift count three satisfy all the arithmetic restrictions and occur in the numerical examples on page seven.",
+      "quantifiers": "The original assertion ranges over every admissible pair of positive integer dimensions and shift counts. The first two Lean binders range over the natural numbers.",
+      "scope_and_credit": "The parameter restrictions come from the authors’ map family in equation three and the hypothesis of Conjectures Two and Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulo indexing sends the last basis vector to the first. The separate weighted projection accounts for the original unshifted diagonal.",
+      "clause": "cyclic-positive-map",
+      "conclusion": "Each summand conjugates the input by a shift power before projecting onto the diagonal. The map adds the weighted original diagonal and subtracts the full input.",
+      "definitions": "The shift has a unit entry in each column at the successor row modulo the dimension. The diagonal projection keeps exactly the diagonal entries.",
+      "dependencies": "Mathlib matrix multiplication and powers implement the shift conjugations, conjugate transpose supplies the adjoint, and the inclusive finite interval supplies the sum.",
+      "hypotheses": "The dimension and shift count satisfy the original restrictions. The finite sum runs from the first power through the shift count, including both.",
+      "nonvacuity": "For dimension six and shift count three, the shift cycles six basis vectors and the sum contains three conjugated diagonal projections.",
+      "quantifiers": "The cyclic shift acts on each standard basis vector. The resulting map is defined for every complex square matrix of the chosen order.",
+      "scope_and_credit": "Equations three through five of the original preprint specify the map, projection and shift. The target implements the shift direction in equation five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain allows one coefficient to vanish and permits the two coefficients to have equal modulus. All complex relative phases are included.",
+      "clause": "normalized-fourier-directions",
+      "conclusion": "The chosen vector is the first coefficient times the first Fourier vector plus the second coefficient times the second Fourier vector.",
+      "definitions": "The first and second Fourier vectors use the positive exponential with the corresponding frequency, divided by the real square root of the dimension.",
+      "dependencies": "The root-of-unity powers in equations seven, ten and eleven give the complex exponential with denominator three. Lean uses this exponential and the real square root.",
+      "hypotheses": "The two squared coefficient norms sum to one. The coordinate index ranges from zero through the predecessor of the dimension.",
+      "nonvacuity": "The pair consisting of one and zero is normalized. Two equal real coefficients given by the reciprocal square root of two are also normalized.",
+      "quantifiers": "For each admissible dimension and shift count, Lean quantifies over all pairs of complex coefficients satisfying the squared-norm condition.",
+      "scope_and_credit": "The original authors define the directions on page three and use them in both interval assertions. The endpoint equalities carry separate direction conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is an allowed value of the subtraction parameter. Singular positive semidefinite matrices, including the zero matrix, belong to the input cone.",
+      "clause": "positive-subtraction-parameters",
+      "conclusion": "The output must be positive semidefinite after subtracting the scaled Hadamard term from the value of the original map.",
+      "definitions": "The outer-product entry is the row coordinate times the conjugate of the column coordinate. Its entrywise product with the input is the Hadamard term.",
+      "dependencies": "The pointwise star, outer product and Hadamard product construct the term. Matrix positive semidefiniteness supplies the input and output cone conditions.",
+      "hypotheses": "The parameter is nonnegative and the input matrix is positive semidefinite. Casting the real parameter into the complex scalars permits scalar multiplication of the matrix.",
+      "nonvacuity": "The paper identifies the base map as positive, so the zero parameter is feasible. The test for positive parameters still quantifies over the entire cone.",
+      "quantifiers": "For each direction the feasibility test ranges over nonnegative real subtraction parameters and uses every positive semidefinite complex input matrix.",
+      "scope_and_credit": "Page one gives the positivity criterion. Page two gives the Hadamard map and the nonnegative subtraction convention in equations six through eight and the surrounding prose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Set membership requires positivity at the maximum itself. The domination condition allows equality when comparing feasible parameters.",
+      "clause": "attained-greatest-parameter",
+      "conclusion": "The existential binder gives a real parameter at which the maximum is attained. Greatestness makes its value unique.",
+      "definitions": "IsGreatest expresses membership in the feasible set together with domination of every member of that set.",
+      "dependencies": "The predicate uses the standard order on the real numbers and refers to the set defined by the positive-semidefinite preservation condition.",
+      "hypotheses": "Feasible membership includes nonnegativity and the positivity test for the subtraction map. The greatest-element predicate uses this full set.",
+      "nonvacuity": "Positivity of the base map gives the feasible zero parameter. The existence of a greatest feasible member remains an explicit proof obligation.",
+      "quantifiers": "For each fixed admissible pair of integers and normalized complex coefficients, the proposition requires a greatest real feasible parameter.",
+      "scope_and_credit": "Page two defines the largest subtraction parameter as a value at which the map is positive. Conjectures Two and Three bound that value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are allowed. The dimension and shift count are multiples of three and the dimension is at least six, so the displayed formula has a positive denominator.",
+      "clause": "closed-interval-bounds",
+      "conclusion": "Membership in the closed real interval imposes both weak inequalities and keeps the endpoints in the published order.",
+      "definitions": "The lower endpoint is the dimension minus the shift count. The upper adds the dimension minus three divided by the dimension minus two thirds of the shift count.",
+      "dependencies": "Explicit real casts put the endpoint subtractions and the fractional correction in the reals. The real closed interval includes its two endpoints.",
+      "hypotheses": "The shift count is smaller than the positive dimension, so the denominator is positive. Both inequalities use the real parameter identified by greatestness.",
+      "nonvacuity": "Dimension six and shift count three give lower endpoint three and upper endpoint fifteen quarters, so the example interval is finite and ordered.",
+      "quantifiers": "Both inequalities apply to the greatest feasible parameter in every normalized direction for every admissible pair of integers.",
+      "scope_and_credit": "Bera, Sarbicki and Chruściński state the interval before equation twelve on page three and repeat it before equation thirty-five on page seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d378504fd5b7dd195df82cf91ef7563026d28bbe56dd6aaeb80c703256148df",
+  "repository": "lean4human/L4H-20261211-055638-7F47-GreatestCommonDivisorThreePositivityThresholdBounds",
+  "reviewer_operation": "site-review-83cZDsu9nXIp6UwLA07Dn1IySaEUZTondAtu2fYQnjQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages one and two define the map family, positive semidefinite preservation, the nonnegative subtraction parameter and its greatest admissible value. Page three specifies the normalized Fourier directions and states the closed interval in Conjecture Two before the word Moreover. Page seven repeats the interval before equation thirty-five. These six audited clauses cover the map definitions and the full interval assertion, including all normalized directions and attainment. The subsequent equations pose the pole and equator equalities under their own extra conditions.",
+  "source_digest": "c00a04e2d01b6f6f106faa30c568919d3aabdfb41ff6d808bd8929a117905e5d",
+  "target_id": "proposition"
+}
