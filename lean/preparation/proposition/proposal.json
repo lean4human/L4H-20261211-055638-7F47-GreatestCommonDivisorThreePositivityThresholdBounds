@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ and $k$ be positive integers with $1\\le k<n$ and $\\gcd(n,k)=3$. Let $M_n(\\mathbb C)$ be the algebra of complex matrices of order $n$.",
+      "id": "parameter-domain",
+      "lean_fragment": "  ∀ n k : ℕ, 1 ≤ k → k < n → Nat.gcd n k = 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\varepsilon$ be projection onto the diagonal and let $S$ be the cyclic shift given by $S e_j=e_{(j+1)\\bmod n}$ on the standard basis indexed from zero. For $X\\in M_n(\\mathbb C)$, define\n\n$$\n\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{i=1}^k\\varepsilon\\!\\left(S^iX(S^i)^*\\right)-X.\n$$",
+      "id": "cyclic-positive-map",
+      "lean_fragment": "      let shift : Matrix (Fin n) (Fin n) ℂ :=\n        Matrix.of fun a b : Fin n => if a.val = (b.val + 1) % n then 1 else 0\n      let diagonalPart (X : Matrix (Fin n) (Fin n) ℂ) :=\n        Matrix.diagonal (Matrix.diag X)\n      let tau (X : Matrix (Fin n) (Fin n) ℂ) :=\n        ((n : ℂ) - (k : ℂ)) • diagonalPart X +\n          (∑ i ∈ Finset.Icc 1 k,\n            diagonalPart ((shift ^ i) * X * Matrix.conjTranspose (shift ^ i))) - X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\in\\{1,2\\}$ and $0\\le j<n$, set $(v_r)_j=\\exp(2\\pi\\mathrm{i}rj/3)/\\sqrt n$. Take any $\\alpha,\\beta\\in\\mathbb C$ with $|\\alpha|^2+|\\beta|^2=1$, and set $v=\\alpha v_1+\\beta v_2$.",
+      "id": "normalized-fourier-directions",
+      "lean_fragment": "    ∀ α β : ℂ, ‖α‖ ^ 2 + ‖β‖ ^ 2 = 1 →\n      let shift : Matrix (Fin n) (Fin n) ℂ :=\n        Matrix.of fun a b : Fin n => if a.val = (b.val + 1) % n then 1 else 0\n      let diagonalPart (X : Matrix (Fin n) (Fin n) ℂ) :=\n        Matrix.diagonal (Matrix.diag X)\n      let tau (X : Matrix (Fin n) (Fin n) ℂ) :=\n        ((n : ℂ) - (k : ℂ)) • diagonalPart X +\n          (∑ i ∈ Finset.Icc 1 k,\n            diagonalPart ((shift ^ i) * X * Matrix.conjTranspose (shift ^ i))) - X\n      let fourier (r : ℕ) (j : Fin n) : ℂ :=\n        Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (r : ℂ) * (j.val : ℂ) / 3) /\n          (Real.sqrt (n : ℝ) : ℂ)\n      let v : Fin n → ℂ := fun j => α * fourier 1 j + β * fourier 2 j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $H_v(X)=(vv^*)\\circ X$, where $^*$ denotes conjugate transpose and $\\circ$ denotes the entrywise product. A map is positive if it sends every positive semidefinite matrix to a positive semidefinite matrix.",
+      "id": "positive-subtraction-parameters",
+      "lean_fragment": "      let feasible : Set ℝ :=\n        {lam | 0 ≤ lam ∧ ∀ X : Matrix (Fin n) (Fin n) ℂ,\n          X.PosSemidef →\n            (tau X - (lam : ℂ) • Matrix.hadamard (Matrix.vecMulVec v (star v)) X).PosSemidef}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every choice of the parameters above, the set\n\n$$\n\\bigl\\{\\lambda\\in\\mathbb R:\\lambda\\ge 0,\\ \\tau_{n,k}-\\lambda H_v\\text{ is positive}\\bigr\\}\n$$\n\nhas a greatest element $\\lambda_v^{\\max}$, which satisfies",
+      "id": "attained-greatest-parameter",
+      "lean_fragment": "      ∃ maximum : ℝ, IsGreatest feasible maximum ∧ maximum ∈ Set.Icc lower upper",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nn-k\\ \\le\\ \\lambda_v^{\\max}\\ \\le\\ n-k+\\frac{n-3}{\\,n-\\frac{2}{3}k\\,}.\n$$",
+      "id": "closed-interval-bounds",
+      "lean_fragment": "      let lower : ℝ := (n : ℝ) - (k : ℝ)\n      let upper : ℝ := lower + ((n : ℝ) - 3) / ((n : ℝ) - (2 / 3 : ℝ) * (k : ℝ))\n      ∃ maximum : ℝ, IsGreatest feasible maximum ∧ maximum ∈ Set.Icc lower upper",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-56101ad1d6289fe32915a4b8f7800ef99f643615",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture gives inclusive lower and upper bounds for an attained positivity threshold in every normalized direction spanned by the first two Fourier vectors when the greatest common divisor is three.",
+      "credit": "Anindita Bera, Gniewomir Sarbicki and Dariusz Chruściński proposed the interval in Conjecture Two of their September 2023 preprint and repeated it in Conjecture Three.",
+      "motivation": "Bounding the greatest allowable subtraction describes how much a positive map on complex matrices can be changed along a chosen direction while it still preserves positive semidefiniteness.",
+      "statement": "For every choice of the parameters above, the set\n\n$$\n\\bigl\\{\\lambda\\in\\mathbb R:\\lambda\\ge 0,\\ \\tau_{n,k}-\\lambda H_v\\text{ is positive}\\bigr\\}\n$$\n\nhas a greatest element $\\lambda_v^{\\max}$, which satisfies\n\n$$\nn-k\\ \\le\\ \\lambda_v^{\\max}\\ \\le\\ n-k+\\frac{n-3}{\\,n-\\frac{2}{3}k\\,}.\n$$",
+      "title": "Bounds on the positivity threshold when the greatest common divisor is three"
+    },
+    "zh": {
+      "contribution": "当维数与移位次数的最大公因数为三时，该猜想要求对前两个傅里叶向量张成空间内的每个归一化方向，都存在实际达到的正性阈值，并给出其闭区间上下界。",
+      "credit": "Anindita Bera、Gniewomir Sarbicki 和 Dariusz Chruściński 在二〇二三年九月的预印本中提出猜想二的区间断言，并在猜想三中重述。",
+      "motivation": "给出最大可减系数的界，可以说明复矩阵上的正映射在保持半正定性的前提下能沿给定方向调整多少。",
+      "statement": "对满足上述条件的每一组参数，集合\n\n$$\n\\bigl\\{\\lambda\\in\\mathbb R:\\lambda\\ge 0,\\ \\tau_{n,k}-\\lambda H_v\\text{ 为正映射}\\bigr\\}\n$$\n\n都有最大元 $\\lambda_v^{\\max}$，且满足\n\n$$\nn-k\\ \\le\\ \\lambda_v^{\\max}\\ \\le\\ n-k+\\frac{n-3}{\\,n-\\frac{2}{3}k\\,}.\n$$",
+      "title": "最大公因数为三时的正性阈值界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055638-7F47-GreatestCommonDivisorThreePositivityThresholdBounds",
+  "review_scope": {
+    "boundary_cases": "Both interval endpoints are included. The index wraps at the last basis element. The dimension is at least six and the denominator is positive under the strict range restriction.",
+    "correspondence": {
+      "conclusion": "For every such choice, the greatest nonnegative parameter preserving positivity exists and belongs to the closed interval with the stated real endpoints.",
+      "correspondence": "The entrywise shift matrix and Fourier definitions implement the paper’s matrices and vectors. Greatestness retains feasibility and domination. The closed interval retains the two weak inequalities.",
+      "definitions": "Equations three through six give the shifted-diagonal map and the rank-one Hadamard term. Equations ten and eleven specify the two Fourier vectors.",
+      "hypotheses": "The shift count is positive and strictly smaller than the dimension, their greatest common divisor is three, and the two complex coefficient norms have squares summing to one.",
+      "reviewer": "site-review-83cZDsu9nXIp6UwLA07Dn1IySaEUZTondAtu2fYQnjQ",
+      "scope": "The interval is a complete assertion before the two direction-specific equalities. The authors repeat all three clauses on page seven under the same definitions.",
+      "source_statement": "Page three states the interval in Conjecture Two before equation twelve. Page seven repeats it in Conjecture Three before equation thirty-five."
+    },
+    "dependencies": "The proposition uses Mathlib matrices, complex scalars, the positive semidefinite cone, the Hadamard product and the real order. The paper-specific definitions are local to the target.",
+    "domains": "Dimensions and shift counts are natural numbers under the positive range restrictions. Fourier coefficients and matrix entries are complex. Subtraction parameters and endpoints are real.",
+    "nonvacuity": "Dimension six and shift count three with first coefficient one and second coefficient zero meet the assumptions. The positivity of the original map gives feasibility at zero.",
+    "preparer": "site-publication-56101ad1d6289fe32915a4b8f7800ef99f643615",
+    "reviewer": "site-review-83cZDsu9nXIp6UwLA07Dn1IySaEUZTondAtu2fYQnjQ",
+    "source_sha256": "c00a04e2d01b6f6f106faa30c568919d3aabdfb41ff6d808bd8929a117905e5d",
+    "target_digest": "0e4bfb788544ad52f068d002ba3bc1579e442d9847d3c6a36fe56db7a7e61869"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anindita Bera",
+      "Gniewomir Sarbicki",
+      "Dariusz Chruściński"
+    ],
+    "locator": "Page three, the interval assertion in Conjecture Two immediately before Equation Twelve. Page seven, Section Three, the interval assertion in Conjecture Three immediately before Equation Thirty-Five. 第三页猜想二中紧接在式十二之前的区间断言。第七页第三节猜想三中紧接在式三十五之前的区间断言。",
+    "path": "README.md",
+    "prior_credit": "Bera, Sarbicki and Chruściński originally proposed the interval bounds in Conjecture Two and repeated them in Conjecture Three. 区间断言由 Bera、Sarbicki 和 Chruściński 在猜想二中提出，并在猜想三中重述。",
+    "revision": "56101ad1d6289fe32915a4b8f7800ef99f643615",
+    "sha256": "c00a04e2d01b6f6f106faa30c568919d3aabdfb41ff6d808bd8929a117905e5d"
+  },
+  "source_digest": "c00a04e2d01b6f6f106faa30c568919d3aabdfb41ff6d808bd8929a117905e5d",
+  "sources": {
+    "README.md": {
+      "sha256": "c00a04e2d01b6f6f106faa30c568919d3aabdfb41ff6d808bd8929a117905e5d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ k → k < n → Nat.gcd n k = 3 →\n    ∀ α β : ℂ, ‖α‖ ^ 2 + ‖β‖ ^ 2 = 1 →\n      let shift : Matrix (Fin n) (Fin n) ℂ :=\n        Matrix.of fun a b : Fin n => if a.val = (b.val + 1) % n then 1 else 0\n      let diagonalPart (X : Matrix (Fin n) (Fin n) ℂ) :=\n        Matrix.diagonal (Matrix.diag X)\n      let tau (X : Matrix (Fin n) (Fin n) ℂ) :=\n        ((n : ℂ) - (k : ℂ)) • diagonalPart X +\n          (∑ i ∈ Finset.Icc 1 k,\n            diagonalPart ((shift ^ i) * X * Matrix.conjTranspose (shift ^ i))) - X\n      let fourier (r : ℕ) (j : Fin n) : ℂ :=\n        Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (r : ℂ) * (j.val : ℂ) / 3) /\n          (Real.sqrt (n : ℝ) : ℂ)\n      let v : Fin n → ℂ := fun j => α * fourier 1 j + β * fourier 2 j\n      let feasible : Set ℝ :=\n        {lam | 0 ≤ lam ∧ ∀ X : Matrix (Fin n) (Fin n) ℂ,\n          X.PosSemidef →\n            (tau X - (lam : ℂ) • Matrix.hadamard (Matrix.vecMulVec v (star v)) X).PosSemidef}\n      let lower : ℝ := (n : ℝ) - (k : ℝ)\n      let upper : ℝ := lower + ((n : ℝ) - 3) / ((n : ℝ) - (2 / 3 : ℝ) * (k : ℝ))\n      ∃ maximum : ℝ, IsGreatest feasible maximum ∧ maximum ∈ Set.Icc lower upper\n",
+    "state": "preparing",
+    "target_digest": "0e4bfb788544ad52f068d002ba3bc1579e442d9847d3c6a36fe56db7a7e61869"
+  },
+  "target_id": "proposition"
+}

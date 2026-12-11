@@ -24,6 +24,30 @@
           "value": "该区间限制了在每个归一化傅里叶方向上保持正性时可减去的秩一 Hadamard 映射的最大系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Both interval endpoints are included. The index wraps at the last basis element. The dimension is at least six and the denominator is positive under the strict range restriction.",
+        "correspondence": {
+          "conclusion": "For every such choice, the greatest nonnegative parameter preserving positivity exists and belongs to the closed interval with the stated real endpoints.",
+          "correspondence": "The entrywise shift matrix and Fourier definitions implement the paper’s matrices and vectors. Greatestness retains feasibility and domination. The closed interval retains the two weak inequalities.",
+          "definitions": "Equations three through six give the shifted-diagonal map and the rank-one Hadamard term. Equations ten and eleven specify the two Fourier vectors.",
+          "hypotheses": "The shift count is positive and strictly smaller than the dimension, their greatest common divisor is three, and the two complex coefficient norms have squares summing to one.",
+          "reviewer": "site-review-83cZDsu9nXIp6UwLA07Dn1IySaEUZTondAtu2fYQnjQ",
+          "scope": "The interval is a complete assertion before the two direction-specific equalities. The authors repeat all three clauses on page seven under the same definitions.",
+          "source_statement": "Page three states the interval in Conjecture Two before equation twelve. Page seven repeats it in Conjecture Three before equation thirty-five."
+        },
+        "dependencies": "The proposition uses Mathlib matrices, complex scalars, the positive semidefinite cone, the Hadamard product and the real order. The paper-specific definitions are local to the target.",
+        "domains": "Dimensions and shift counts are natural numbers under the positive range restrictions. Fourier coefficients and matrix entries are complex. Subtraction parameters and endpoints are real.",
+        "evidence": {
+          "audit_sha256": "b45b1909afd96bb44ab66522f327ad0f6febfb36d0f02a8fe0f41d5bac5ef9f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d378504fd5b7dd195df82cf91ef7563026d28bbe56dd6aaeb80c703256148df"
+        },
+        "nonvacuity": "Dimension six and shift count three with first coefficient one and second coefficient zero meet the assumptions. The positivity of the original map gives feasibility at zero.",
+        "preparer": "site-publication-56101ad1d6289fe32915a4b8f7800ef99f643615",
+        "reviewer": "site-review-83cZDsu9nXIp6UwLA07Dn1IySaEUZTondAtu2fYQnjQ",
+        "source_sha256": "c00a04e2d01b6f6f106faa30c568919d3aabdfb41ff6d808bd8929a117905e5d",
+        "target_digest": "0e4bfb788544ad52f068d002ba3bc1579e442d9847d3c6a36fe56db7a7e61869"
+      },
       "source": {
         "authors": [
           "Anindita Bera",
@@ -36,7 +60,7 @@
         "revision": "56101ad1d6289fe32915a4b8f7800ef99f643615",
         "sha256": "c00a04e2d01b6f6f106faa30c568919d3aabdfb41ff6d808bd8929a117905e5d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0e4bfb788544ad52f068d002ba3bc1579e442d9847d3c6a36fe56db7a7e61869"
     }
   }
